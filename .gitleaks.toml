@@ -1,0 +1,11 @@
+# Only false positives: translation keys / demo identifiers flagged by the generic-api-key rule.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "i18n keys and demo identifiers"
+regexes = [
+  '''part2Divider_desc''',
+  '''dictionary_attack_18_attempts_tor''',
+  '''ht\.(conservative|recommended|strict)\.detail_[0-9]''',
+]

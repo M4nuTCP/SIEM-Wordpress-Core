@@ -1,0 +1,213 @@
+project_id = "siem-wordpress-core"
+
+# Addresses of the panel under `npm run dev`. They only affect the local stack:
+# a hosted project keeps its own in Authentication > URL Configuration, and
+# `supabase config push` would replace them with these.
+[auth]
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080/auth/confirm",
+  "http://localhost:8080/reset-password",
+  "http://localhost:8080/app",
+]
+
+# New accounts confirm their address, as in a hosted project.
+[auth.email]
+enable_confirmations = true
+
+[functions.organization-whitelist]
+verify_jwt = false
+
+[functions.request-rules]
+verify_jwt = false
+
+[functions.connection-test]
+verify_jwt = false
+
+[functions.scanner-detected-alert]
+verify_jwt = false
+
+[functions.manage-user]
+verify_jwt = false
+
+[functions.serve-assets]
+verify_jwt = false
+
+[functions.brute-force-alert]
+verify_jwt = false
+
+[functions.file-security-alert]
+verify_jwt = false
+
+[functions.user-management-alert]
+verify_jwt = false
+
+[functions.permission-change-alert]
+verify_jwt = false
+
+[functions.file-editor-alert]
+verify_jwt = false
+
+[functions.plugin-change-alert]
+verify_jwt = false
+
+[functions.theme-change-alert]
+verify_jwt = false
+
+[functions.core-update-alert]
+verify_jwt = false
+
+[functions.generic-alert]
+verify_jwt = false
+
+[functions.pair-status]
+verify_jwt = false
+
+[functions.scan-site-info]
+verify_jwt = false
+
+[functions.real-time-alerts]
+verify_jwt = false
+
+[functions.session-manager]
+verify_jwt = false
+
+[functions.register-site]
+verify_jwt = true
+
+[functions.pair-plugin]
+verify_jwt = false
+
+[functions.issue-linking-token]
+verify_jwt = true
+
+[functions.unpair-plugin]
+verify_jwt = false
+
+[functions.heartbeat]
+verify_jwt = false
+
+[functions.check-component-update]
+verify_jwt = true
+
+[functions.generate-report]
+verify_jwt = true
+
+[functions.download-report]
+verify_jwt = true
+
+[functions.schedule-reports]
+verify_jwt = false
+
+[functions.schedule-reports-manual]
+verify_jwt = true
+
+[functions.suspicious-query-alert]
+verify_jwt = false
+
+[functions.mitigation-update]
+verify_jwt = false
+
+[functions.mitigation-config]
+verify_jwt = false
+
+[functions.auto-mitigation-trigger]
+verify_jwt = false
+
+[functions.block-ip]
+verify_jwt = false
+
+[functions.unblock-ip]
+verify_jwt = false
+
+[functions.alert-processor]
+verify_jwt = false
+
+[functions.delete-user]
+verify_jwt = true
+
+[functions.render-report]
+verify_jwt = true
+
+[functions.delete-report]
+verify_jwt = true
+
+[functions.render-report-pdf]
+verify_jwt = true
+
+[functions.notify-new-user]
+verify_jwt = false
+
+[functions.admin-auth]
+verify_jwt = false
+
+[functions.admin-data]
+verify_jwt = false
+
+[functions.check-heartbeat-timeouts]
+verify_jwt = false
+
+[functions.extract-favicon]
+verify_jwt = true
+
+[functions.on-demand-sync]
+verify_jwt = true
+
+[functions.push-mitigation]
+verify_jwt = true
+
+[functions.disconnect-site]
+verify_jwt = true
+
+[functions.sync-hardening]
+verify_jwt = true
+
+[functions.create-team-member]
+verify_jwt = true
+
+[functions.create-organization]
+verify_jwt = true
+
+[functions.join-organization]
+verify_jwt = true
+
+[functions.manage-join-request]
+verify_jwt = true
+
+[functions.leave-organization]
+verify_jwt = true
+
+[functions.delete-organization]
+verify_jwt = true
+
+[functions.batch-ip-reputation]
+verify_jwt = false
+
+[functions.test-smtp]
+verify_jwt = true
+
+# Internal: the code requires the service-role key; verify_jwt is the first barrier.
+[functions.send-alert-notification]
+verify_jwt = true
+
+[functions.auto-update-check]
+verify_jwt = false
+
+# Starts a delegated login: the panel calls it with the JWT of the operator.
+[functions.delegated-login]
+verify_jwt = true
+
+# Confirms that a delegated login was used: the plugin calls it, authenticated by
+# HMAC v2 in the code (no Supabase JWT).
+[functions.delegated-login-callback]
+verify_jwt = false
+
+[functions.rotate-site-credentials]
+verify_jwt = false
+
+# Called by the database with x-cron-secret, which the code checks.
+[functions.cleanup-old-alerts]
+verify_jwt = false
+
+[functions.capacity-alert-monitor]
+verify_jwt = false

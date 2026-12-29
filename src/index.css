@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Design tokens */
+
+@layer base {
+:root {
+    /* Tipografía de SIEM WordPress: San Francisco en Apple, Inter en el resto. */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    /* Primary — electric blue, balanced with cyan/green operational accents */
+    --primary: 224 83% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224 78% 49%;
+    --primary-active: 224 80% 43%;
+    --primary-soft: 219 100% 97%;
+
+    /* Background & Surfaces */
+    --background: 210 33% 98%;
+    --foreground: 222 52% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Secondary — deeper blue */
+    --secondary: 186 83% 36%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 187 90% 28%;
+    --secondary-soft: 186 72% 95%;
+
+    /* Muted */
+    --muted: 215 28% 94%;
+    --muted-foreground: 216 18% 36%;
+
+    /* Accent */
+    --accent: 166 86% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive / Warning / Success */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 35 92% 48%;
+    --warning-foreground: 222 47% 11%;
+    --success: 160 84% 32%;
+    --success-foreground: 0 0% 100%;
+    --info: 194 86% 42%;
+
+    /* Border / Input / Ring */
+    --border: 218 28% 88%;
+    --input: 218 28% 88%;
+    --ring: 224 80% 55%;
+    --radius: 4px;
+
+    /* Sin sombras salvo en capas flotantes (shadow-float) */
+    --shadow-float: 0 0 0 1px hsl(222 52% 9% / 0.03), 0 12px 32px -16px hsl(222 52% 9% / 0.22);
+
+    /* Relleno de tarjetas (Card): 24px en móvil, 32px desde md */
+    --card-pad: 1.5rem;
+
+    /* Sidebar: misma superficie que las tarjetas, en claro y en oscuro */
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--muted);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+  }
+
+  /* Oscuro: grises neutros con el azul de la interfaz como único color de
+     acción. */
+  .dark {
+    --primary: 224 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224 78% 49%;
+    --primary-active: 224 80% 43%;
+    --primary-soft: 224 80% 55% / 0.12;
+
+    /* Background & Surfaces */
+    --background: 0 0% 7%;          /* #121212 */
+    --foreground: 0 0% 98%;         /* #fafafa */
+
+    --card: 0 0% 9%;                /* #171717 */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 11%;            /* #1c1c1c: el hover (muted) se distingue */
+    --popover-foreground: 0 0% 98%;
+
+    /* Secondary */
+    --secondary: 186 70% 30%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-hover: 186 70% 25%;
+    --secondary-soft: 0 0% 9%;
+
+    /* Muted */
+    --muted: 0 0% 14%;              /* #242424 */
+    --muted-foreground: 0 0% 71%;   /* #b4b4b4 */
+
+    /* Accent */
+    --accent: 166 86% 45%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive / Warning / Success */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 7%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+    --info: 199 89% 48%;
+
+    /* Border / Input / Ring */
+    --border: 0 0% 18%;             /* #2e2e2e */
+    --input: 0 0% 22%;              /* #393939 */
+    --ring: 224 80% 55%;
+
+    --shadow-float: 0 16px 40px -16px rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .command-card {
+    @apply rounded-md border border-border bg-card;
+  }
+
+  .metric-panel {
+    @apply rounded-md border border-border bg-card px-4 py-3;
+  }
+
+  .status-dot {
+    @apply h-2.5 w-2.5 rounded-full ring-2 ring-background;
+  }
+}
+
+/* ── Sistema visual ── */
+
+@media (min-width: 768px) {
+  :root {
+    --card-pad: 2rem;
+  }
+}
+
+/* Titulares y cifras grandes en peso 300, aunque lleven font-bold/semibold:
+   es el rasgo principal del sistema. */
+:root :is(
+  [class*="text-2xl"],
+  [class*="text-3xl"],
+  [class*="text-4xl"],
+  [class*="text-5xl"],
+  [class*="text-6xl"],
+  [class*="text-7xl"]
+) {
+  font-weight: 300;
+}
+
+/* Título de cada página del panel, igual en todas. */
+:root main h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  :root main h1 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+}
+
+/* Cifras tabulares donde se comparan números. */
+table,
+.metric-panel {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paquetes de datos entre WordPress y el panel (asistente de conexión) */
+@keyframes packet1 {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 12px); opacity: 0; }
+}
+@keyframes packet2 {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 12px); opacity: 0; }
+}
+@keyframes packet3 {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 12px); opacity: 0; }
+}
+
+/* Sidebar scrollbar — thin, subtle, left-aligned */
+[data-sidebar="content"] {
+  direction: rtl;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+[data-sidebar="content"] > * {
+  direction: ltr;
+}
+[data-sidebar="content"]::-webkit-scrollbar {
+  width: 4px;
+}
+[data-sidebar="content"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-sidebar="content"]::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 9999px;
+}
+[data-sidebar="content"]::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Global scrollbar — thin, subtle */
+body,
+main,
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.4);
+}
